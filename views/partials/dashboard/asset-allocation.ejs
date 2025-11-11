@@ -1,0 +1,22 @@
+<section class="card asset-allocation-card">
+    <h2 data-i18n-key="card.asset_allocation_title">Asset Allocation</h2>
+
+    <div class="allocation-content">
+        <div class="chart-container">
+            <canvas id="assetAllocationChart" data-allocation="<%= JSON.stringify(allocation) %>"></canvas>
+            <div class="total-display">
+                <span>$<%= totalValue %></span>
+                <span data-i18n-key="text.total">Total</span>
+            </div>
+        </div>
+
+        <ul class="allocation-list">
+            <% allocation.forEach(item => { %>
+                <li>
+                    <span class="color-dot" style="background-color: <%= item.color %>;"></span>
+                    <%= item.coin %> (<%= item.percentage %>%) — $<%= item.value.toFixed(2) %>
+                </li>
+            <% }) %>
+        </ul>
+    </div>
+</section>

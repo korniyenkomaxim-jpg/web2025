@@ -1,0 +1,20 @@
+<article class="card stats-card">
+    <div class="stat-item">
+        <span class="label" data-i18n-key="stats.today_pnl">Today P/L:</span>
+        <span class="value <%= pnlToday >= 0 ? 'positive' : 'negative' %>">
+            <%= pnlToday >= 0 ? '+' : '' %>$<%= Math.abs(pnlToday).toFixed(2) %>
+        </span>
+    </div>
+
+    <div class="stat-item">
+        <span class="label" data-i18n-key="stats.weekly_pnl">Weekly P/L:</span>
+        <span class="value <%= pnlWeekly >= 0 ? 'positive' : 'negative' %>">
+            <%= pnlWeekly >= 0 ? '+' : '' %>$<%= Math.abs(pnlWeekly).toFixed(2) %>
+        </span>
+    </div>
+
+    <div class="stat-item">
+        <span class="label" data-i18n-key="stats.num_assets">Number Of Assets:</span>
+        <span class="value"><%= numAssets %></span>
+    </div>
+</article>

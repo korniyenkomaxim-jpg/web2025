@@ -1,0 +1,32 @@
+<article class="card performer-card <%= type %>">
+    <div class="card-header">
+        <h2 data-i18n-key="card.performer.<%= type %>">
+            <%= type === 'best' ? 'Best Performer (24h)' : 'Worst Performer (24h)' %>
+        </h2>
+
+        <button class="filter-btn">
+            <img src="/images/filter.svg" alt="Filter" data-i18n-key="alt.filter">
+        </button>
+    </div>
+
+    <div class="performer-details">
+        <img class="performer-icon" src="<%=iconBaseUrl%><%=performer.symbol.toLowerCase()%>.svg" alt="<%= performer.coin %> icon">
+        <h3><%= performer.coin %> - <%= performer.symbol %></h3>
+
+        <div class="stats-row">
+            <span class="percent-change">
+                <span data-i18n-key="text.percent_label">Percent</span>
+                <span class="<%= performer.percentChange >= 0 ? 'positive' : 'negative' %>">
+                    <%= performer.percentChange > 0 ? '+' : '' %><%= performer.percentChange.toFixed(2) %>%
+                </span>
+            </span>
+
+            <span class="value-change">
+                <span data-i18n-key="text.value_label">Value</span>
+                <span class="<%= performer.valueChange >= 0 ? 'positive' : 'negative' %>">
+                    <%= performer.valueChange > 0 ? '+' : '' %>$<%= Math.abs(performer.valueChange).toFixed(0) %>
+                </span>
+            </span>
+        </div>
+    </div>
+</article>

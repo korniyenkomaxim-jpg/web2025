@@ -1,0 +1,49 @@
+<table>
+    <thead>
+    <tr>
+        <th data-i18n-key="table.type">Type</th>
+        <th data-i18n-key="table.date">Date</th>
+        <th data-i18n-key="table.pair">Pair</th>
+        <th data-i18n-key="table.sent">Sent</th>
+        <th data-i18n-key="table.received">Received</th>
+        <th data-i18n-key="table.fee">Fee</th>
+        <th data-i18n-key="table.status">Status</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <% transactions.forEach(tx => {
+        // Визначаємо клас для фарбування статусу: Completed/Failed/Processing/Pending
+        const statusClass = tx.status.toLowerCase();
+    %>
+    <tr>
+        <td class="transaction-type <%= tx.type.toLowerCase() %>" data-i18n-key="type.<%= tx.type.toLowerCase() %>">
+            <%= tx.type %>
+        </td>
+
+        <td><%= tx.date %></td>
+
+        <td class="transaction-pair">
+            <%const [fromSymbol, toSymbol] = tx.pair.split(' '); %>
+            <%- include('../dashboard/transaction-pair', { fromSymbol, toSymbol, iconBaseUrl }) %>
+        </td>
+
+        <td><%= tx.sent.toFixed(3) %> <%= fromSymbol %></td>
+
+        <td><%= tx.received.toFixed(2) %> <%= toSymbol %></td>
+
+        <td>$<%= tx.fee.toFixed(2) %></td>
+
+        <td class="status-cell">
+                    <span class="status-badge <%= statusClass %>" data-i18n-key="status.<%= statusClass %>">
+                        <%= tx.status %>
+                    </span>
+        </td>
+
+        <td class="action-cell">
+            <button class="view-details-btn" data-i18n-key="btn.view_details">View Details</button>
+        </td>
+    </tr>
+    <% }) %>
+    </tbody>
+</table>

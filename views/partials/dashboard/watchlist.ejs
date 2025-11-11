@@ -1,0 +1,45 @@
+<article class="card watchlist-card">
+    <div class="card-header">
+        <h2 data-i18n-key="card.watchlist_title">Watchlist</h2>
+        <a href="#" data-i18n-key="link.view_all">View all</a>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th data-i18n-key="table.coin">Coin</th>
+            <th data-i18n-key="table.symbol">Symbol</th>
+            <th data-i18n-key="table.price">Price</th>
+            <th data-i18n-key="table.change24h">Change(24h)</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <% watchlist.forEach(item => { %>
+        <tr>
+            <td>
+                <div class="coin-cell">
+                    <img src="<%=iconBaseUrl%><%= item.symbol.toLowerCase() %>.svg"
+                         alt="<%= item.coin %> icon">
+                    <span class="coin-name"><%= item.coin %></span>
+                </div>
+            </td>
+
+            <td><%= item.symbol %></td>
+
+            <td>$<%= item.price.toFixed(2) %></td>
+
+            <td class="change-cell">
+                        <span class="<%= item.change >= 0 ? 'positive' : 'negative' %>">
+                            <%= item.change > 0 ? '+' : '' %><%= item.change.toFixed(2) %>%
+                        </span>
+            </td>
+
+            <td class="action-cell">
+                <button class="options-button" data-i18n-key="btn.options">...</button>
+            </td>
+        </tr>
+        <% }) %>
+        </tbody>
+    </table>
+</article>

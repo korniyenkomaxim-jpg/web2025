@@ -1,0 +1,44 @@
+<section class="card assets-table-content">
+
+    <table>
+        <thead>
+        <tr>
+            <th>Coin</th>
+            <th>Symbol</th>
+            <th>Price</th>
+            <th>Balance</th>
+            <th>Value</th>
+            <th>Change(24h)</th>
+            <th>Share(%)</th>
+            <th></th> </tr>
+        </thead>
+        <tbody>
+        <% assets.forEach(asset => { %>
+            <tr>
+                <td>
+                    <div class="coin-cell">
+                        <img src="<%= iconBaseUrl %><%= asset.symbol.toLowerCase() %>.svg" alt="<%= asset.coin %> icon">
+                        <%= asset.coin %>
+                    </div>
+                </td>
+                <td><%= asset.symbol %></td>
+                <td>$<%= asset.price.toFixed(2) %></td>
+                <td><%= asset.balance.toFixed(4) %></td>
+                <td>$<%= asset.value.toFixed(2) %></td>
+
+                <td class="change-cell">
+                        <span class="<%= asset.change24h >= 0 ? 'positive' : 'negative' %>">
+                            <%= asset.change24h > 0 ? '+' : '' %><%= asset.change24h.toFixed(2) %>%
+                        </span>
+                </td>
+
+                <td><%= asset.share.toFixed(2) %>%</td>
+
+                <td class="action-cell">
+                    <button class="options-btn">...</button>
+                </td>
+            </tr>
+        <% }) %>
+        </tbody>
+    </table>
+</section>

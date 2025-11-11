@@ -1,0 +1,20 @@
+<article class="card total-value-card">
+    <h2 data-i18n-key="card.total_value_title">Total Value</h2>
+
+    <h1 class="main-value">$<%= totalValue.toFixed(2) %></h1>
+
+    <div class="changes">
+        <span class="daily-change">
+            <span data-i18n-key="text.daily">Daily</span>
+            <span class="<%= dailyChange >= 0 ? 'positive' : 'negative' %>">
+                <%= dailyChange > 0 ? '+' : '' %><%= dailyChange.toFixed(2) %>%
+            </span>
+        </span>
+        <span class="weekly-change">
+            <span data-i18n-key="text.weekly">Weekly</span>
+            <span class="<%= weeklyChange >= 0 ? 'positive' : 'negative' %>">
+                <%= weeklyChange > 0 ? '+' : '' %><%= weeklyChange.toFixed(2) %>%
+            </span>
+        </span>
+    </div>
+</article>

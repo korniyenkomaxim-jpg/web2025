@@ -1,0 +1,20 @@
+<%- include('./partials/header') %>
+
+<main class="transactions-page-layout">
+
+    <article class="card transactions-list-card">
+        <div class="card-header transactions-controls">
+            <h2>Transactions</h2>
+            <button class="add-transaction-btn">+ Add Transaction</button>
+            <div class="filter-group">
+                <button class="filter-icon-btn"><img src="/images/filter.svg" alt="Filter"></button>
+                <button class="view-icon-btn"><img src="/images/view-icon.svg" alt="View"></button>
+            </div>
+        </div>
+
+        <%- include('./partials/transactions/transactions-table', { transactions: data.transactions, iconBaseUrl: data.iconBaseUrl }) %>
+    </article>
+
+</main>
+
+<%- include('./partials/footer') %>

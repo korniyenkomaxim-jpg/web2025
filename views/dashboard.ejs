@@ -1,0 +1,19 @@
+<%- include("./partials/header")%>
+
+<main class="dashboard-layout">
+    <section class="dashboard-row top-row">
+        <%- include('./partials/dashboard/total-value', { totalValue: totalValue, dailyChange: dailyChange, weeklyChange: weeklyChange }) %>
+        <%- include('./partials/dashboard/graphics', { chartData: chartData }) %>
+        <%- include('./partials/dashboard/stats', { pnlToday: pnlToday, pnlWeekly: pnlWeekly, numAssets: numAssets }) %>
+    </section>
+    <section class="dashboard-row middle-row">
+        <%- include('./partials/dashboard/my-assets', { assets: assets }) %>
+        <%- include('./partials/dashboard/asset-allocation', { allocation: allocation, totalValue: totalValue }) %>
+    </section>
+    <section class="dashboard-row bottom-row">
+        <%- include('./partials/dashboard/recent-transactions', { transactions: transactions }) %>
+        <%- include('./partials/dashboard/watchlist', { watchlist: watchlist }) %>
+    </section>
+</main>
+
+<%- include("./partials/footer")%>

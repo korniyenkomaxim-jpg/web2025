@@ -1,0 +1,52 @@
+<section class="card watchlist-table-content">
+
+    <table>
+        <thead>
+        <tr>
+            <th data-i18n-key="table.coin">Coin</th>
+            <th data-i18n-key="table.symbol">Symbol</th>
+            <th data-i18n-key="table.price">Price</th>
+            <th data-i18n-key="table.change24h">Change(24h)</th>
+            <th data-i18n-key="table.change7d">Change(7d)</th>
+            <th data-i18n-key="table.change31d">Change(31d)</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <% watchlist.forEach(item => { %>
+            <tr>
+                <td>
+                    <div class="coin-cell">
+                        <img src="<%= iconBaseUrl %><%= item.symbol.toLowerCase() %>.svg" alt="<%= item.coin %> icon">
+                        <%= item.coin %>
+                    </div>
+                </td>
+                <td><%= item.symbol %></td>
+                <td>$<%= item.price.toFixed(2) %></td>
+
+                <td class="change-cell">
+                        <span class="<%= item.change >= 0 ? 'positive' : 'negative' %>">
+                            <%= item.change > 0 ? '+' : '' %><%= item.change.toFixed(2) %>%
+                        </span>
+                </td>
+
+                <td class="change-cell">
+                        <span class="<%= item.change7d >= 0 ? 'positive' : 'negative' %>">
+                            <%= item.change7d > 0 ? '+' : '' %><%= item.change7d.toFixed(2) %>%
+                        </span>
+                </td>
+
+                <td class="change-cell">
+                        <span class="<%= item.change31d >= 0 ? 'positive' : 'negative' %>">
+                            <%= item.change31d > 0 ? '+' : '' %><%= item.change31d.toFixed(2) %>%
+                        </span>
+                </td>
+
+                <td class="action-cell">
+                    <button class="options-btn" data-i18n-key="btn.options">...</button>
+                </td>
+            </tr>
+        <% }) %>
+        </tbody>
+    </table>
+</section>

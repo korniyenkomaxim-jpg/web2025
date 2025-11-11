@@ -1,0 +1,25 @@
+{
+  "name": "web_labs",
+  "version": "1.0.0",
+  "source": "./public/index.html",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start" : "node index.js",
+    "dev": "nodemon bs-server.js",
+    "build": "parcel build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "browser-sync": "^3.0.4",
+    "nodemon": "^3.1.10",
+    "parcel": "^2.16.1"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.1.0"
+  }
+}

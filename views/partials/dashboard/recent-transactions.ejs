@@ -1,0 +1,37 @@
+<article class="card transactions-card">
+    <div class="card-header">
+        <h2 data-i18n-key="card.recent_transactions">Recent Transactions</h2>
+        <a href="#" data-i18n-key="link.view_all">View all</a>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th data-i18n-key="table.date">Date</th>
+            <th data-i18n-key="table.pair">Pair</th>
+            <th data-i18n-key="table.sent">Sent</th>
+            <th data-i18n-key="table.received">Received</th>
+        </tr>
+        </thead>
+        <tbody>
+        <% transactions.forEach(tx => { %>
+            <tr>
+                <td><%= tx.date %></td>
+
+                <td class="transaction-pair">
+                    <%
+                        // УВАГА: Залишаємо split(' ') для відповідності введеному коду.
+                        // Пам'ятайте, що правильніше split(' -> ')
+                        const [fromSymbol, toSymbol] = tx.pair.split(' ');
+                    %>
+                    <%- include('../dashboard/transaction-pair', { fromSymbol, toSymbol, iconBaseUrl }) %>
+                </td>
+
+                <td><%= tx.sent.toFixed(3) %></td>
+
+                <td><%= tx.received.toFixed(2) %></td>
+            </tr>
+        <% }) %>
+        </tbody>
+    </table>
+</article>

@@ -1,0 +1,33 @@
+<section class="card assets-table-card">
+    <div class="card-header">
+        <h2 data-i18n-key="card.my_assets_title">My Assets</h2>
+        <a href="#" data-i18n-key="link.view_all">View all</a>
+    </div>
+
+    <table class="assets-table">
+        <thead>
+        <tr>
+            <th data-i18n-key="table.coin">Coin</th>
+            <th data-i18n-key="table.symbol">Symbol</th>
+            <th data-i18n-key="table.price">Price</th>
+            <th data-i18n-key="table.balance">Balance</th>
+            <th data-i18n-key="table.value">Value</th>
+        </tr>
+        </thead>
+        <tbody>
+        <% assets.forEach(asset => { %>
+        <tr>
+            <td>
+                <img src="<%=iconBaseUrl%><%= asset.symbol.toLowerCase() %>.svg"
+                     alt="<%= asset.coin %> icon">
+                <%= asset.coin %>
+            </td>
+            <td><%= asset.symbol %></td>
+            <td>$<%= asset.price.toFixed(2) %></td>
+            <td><%= asset.balance.toFixed(2) %></td>
+            <td>$<%= asset.value.toFixed(2) %></td>
+        </tr>
+        <% }) %>
+        </tbody>
+    </table>
+</section>

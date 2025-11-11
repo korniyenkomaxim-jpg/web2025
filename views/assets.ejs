@@ -1,0 +1,38 @@
+<%- include('./partials/header') %>
+
+<main class="assets-layout">
+    <section class="asset-stats-row">
+        <%- include('./partials/dashboard/total-value', { totalValue: totalValue, dailyChange: dailyChange, weeklyChange: weeklyChange }) %>
+        <%- include('./partials/assets/performer', { performer: bestPerformer, type: 'best' }) %>
+        <%- include('./partials/assets/performer', { performer: worstPerformer, type: 'worst' }) %>
+    </section>
+
+    <section class="tabbed-table-container card">
+
+        <div class="tab-controls">
+            <div class="tabs-list">
+                <button class="tab-btn active" data-tab="assets" data-i18n-key="tab.assets">Assets</button>
+                <button class="tab-btn" data-tab="watchlist" data-i18n-key="tab.watchlist">Watchlist</button>
+            </div>
+
+            <button class="add-asset-btn" data-i18n-key="btn.add_asset">+ Add Asset</button>
+
+            <div class="table-options">
+                <button class="filter-btn" data-i18n-key="btn.filter">...</button>
+                <button class="view-btn" data-i18n-key="btn.view_options">...</button>
+            </div>
+        </div>
+
+        <div class="tab-content">
+            <div id="assets-tab" class="tab-pane active">
+                <%- include('./partials/assets/assets-table', { assets, iconBaseUrl }) %>
+            </div>
+
+            <div id="watchlist-tab" class="tab-pane hidden">
+                <%- include('./partials/assets/watchlist-table', { watchlist, iconBaseUrl }) %>
+            </div>
+        </div>
+    </section>
+</main>
+
+<%- include('./partials/footer') %>
