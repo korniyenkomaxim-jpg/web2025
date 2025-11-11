@@ -19,12 +19,8 @@
                 <td><%= tx.date %></td>
 
                 <td class="transaction-pair">
-                    <%
-                        // УВАГА: Залишаємо split(' ') для відповідності введеному коду.
-                        // Пам'ятайте, що правильніше split(' -> ')
-                        const [fromSymbol, toSymbol] = tx.pair.split(' ');
-                    %>
-                    <%- include('../dashboard/transaction-pair', { fromSymbol, toSymbol, iconBaseUrl }) %>
+                    <%const [fromSymbol, toSymbol] = tx.pair.split(' '); %>
+                    <%- include('./transaction-pair', { fromSymbol, toSymbol, iconBaseUrl }) %>
                 </td>
 
                 <td><%= tx.sent.toFixed(3) %></td>
